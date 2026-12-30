@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Piket Lembur Tendik · FISIP UIN SGD Bandung</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B1F4B">
+  <link rel="icon" href="assets/logo-web.png">
+  <link rel="apple-touch-icon" href="assets/logo-web.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body class="locked">
+  <!-- ============ LATAR KALIGRAFI MODERN ============ -->
+  <div class="bg-art" aria-hidden="true">
+    <svg class="bg-pattern" width="100%" height="100%">
+      <defs>
+        <pattern id="star8" width="120" height="120" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#0B1F4B" stroke-width="1" opacity=".07">
+            <rect x="35" y="35" width="50" height="50"/>
+            <rect x="35" y="35" width="50" height="50" transform="rotate(45 60 60)"/>
+            <circle cx="60" cy="60" r="12"/>
+            <path d="M0 60h25M95 60h25M60 0v25M60 95v25"/>
+            <circle cx="0" cy="0" r="18"/><circle cx="120" cy="0" r="18"/>
+            <circle cx="0" cy="120" r="18"/><circle cx="120" cy="120" r="18"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#star8)"/>
+    </svg>
+    <svg class="bg-swirl" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-50 640 C 180 520, 320 760, 560 620 S 900 420, 1260 560" stroke="#F28C28" stroke-width="2" opacity=".18"/>
+        <path d="M-50 690 C 220 580, 360 800, 600 670 S 940 470, 1260 610" stroke="#0B1F4B" stroke-width="1.4" opacity=".10"/>
+        <path d="M820 -40 C 760 120, 980 180, 920 330 S 1080 520, 1240 470" stroke="#F28C28" stroke-width="1.6" opacity=".14"/>
+        <path d="M870 -40 C 810 140, 1030 200, 970 350 S 1120 540, 1260 500" stroke="#0B1F4B" stroke-width="1" opacity=".08"/>
+      </g>
+    </svg>
+    <div class="line-logo ll-main" data-linelogo></div>
+    <div class="line-logo ll-sub" data-linelogo></div>
+  </div>
+
+  <!-- ============ HALAMAN LOGIN ============ -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-art">
+      <div class="line-logo ll-login" data-linelogo></div>
+      <div class="login-art-text">
+        <div class="eyebrow">Fakultas Ilmu Sosial dan Ilmu Politik</div>
+        <h2>Laporan Piket Lembur<br><span>Tenaga Kependidikan</span></h2>
+        <p>Pengisian laporan piket, rekap, dan Surat Perintah Kerja Lembur dalam satu aplikasi.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form class="login-box" id="loginForm" autocomplete="off">
+        <div class="login-brand">
+          <img src="assets/logo-web.png" alt="Logo UIN Sunan Gunung Djati Bandung">
+          <div><b>FISIP</b><small>UIN Sunan Gunung Djati Bandung</small></div>
+        </div>
+        <h3>Masuk</h3>
+        <p class="muted">Masukkan <b>username</b> dan <b>password</b> akun Anda yang dibagikan oleh admin TU.</p>
+        <label class="field"><span>Username</span>
+          <input id="lgUser" placeholder="namadepan.namakedua" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label class="field"><span>Password</span>
+          <div class="pw-wrap"><input id="lgPass" type="password" placeholder="Password" autocomplete="current-password">
+            <button type="button" class="pw-eye" id="lgEye" aria-label="Tampilkan password">👁</button></div></label>
+        <div class="login-err" id="lgErr" hidden></div>
+        <button type="submit" class="btn btn-orange btn-block" id="lgBtn">Masuk ➜</button>
+        <div class="login-foot">Lupa password? Hubungi admin Tata Usaha untuk reset.<br>Username = nama depan.nama kedua (huruf kecil), atau NIP.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo-web.png" alt="Logo UIN Sunan Gunung Djati Bandung" class="brand-logo" id="logoWeb">
+      <div class="brand-text">
+        <div class="brand-title">FISIP</div>
+        <div class="brand-sub">UIN Sunan Gunung Djati<br>Bandung</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" data-page="beranda"><span class="ic">◈</span><span>Beranda</span></a>
+      <a class="nav-item" data-page="isi"><span class="ic">✎</span><span>Isi Laporan</span></a>
+      <a class="nav-item" data-page="rekap" id="navRekap"><span class="ic">▥</span><span>Rekap Progres</span></a>
+      <a class="nav-item" data-page="ajuan" id="navAjuan"><span class="ic">⇄</span><span>Ajuan Pengganti</span><b class="nav-badge" id="badgeAjuan" hidden>0</b></a>
+      <a class="nav-item" data-page="spk" id="navSpk"><span class="ic">✉</span><span>SPK Lembur</span></a>
+    </nav>
+    <div class="user-box">
+      <div class="avatar sm" id="uAv">–</div>
+      <div class="u-txt"><b id="uNama">—</b><small id="uRole">—</small></div>
+      <button class="u-out" id="btnPw" title="Ganti password">🔑</button>
+      <button class="u-out" id="btnLogout" title="Keluar">⎋</button>
+    </div>
+    <div class="side-foot">
+      <div>Bagian Tata Usaha<br>Fakultas Ilmu Sosial dan Ilmu Politik</div>
+    </div>
+  </aside>
+
+  <!-- ============ KONTEN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Aplikasi Laporan Piket Lembur Tendik</div>
+        <h1 id="pageTitle">Beranda</h1>
+      </div>
+      <div class="top-right">
+        <span class="chip chip-orange" id="chipPeriode">Periode —</span>
+        <span class="chip" id="chipToday">—</span>
+        <button class="chip chip-btn" id="btnPw2">🔑 Ganti Password</button>
+        <button class="chip chip-btn" id="btnLogout2">⎋ Keluar</button>
+      </div>
+    </header>
+
+    <!-- ---------- BERANDA ---------- -->
+    <section class="page active" id="page-beranda">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-welcome"><span class="hw-hi">Selamat datang,</span> <span class="hw-name" id="welcomeName">—</span></div>
+          <div class="hero-kicker">Surat Perintah Kerja Lembur · <span id="heroPeriode">—</span></div>
+          <h2>Laporan Piket Lembur<br><span>Tenaga Kependidikan</span></h2>
+          <p>Isi laporan setiap piket yang sudah dilaksanakan. Jatah piket per pegawai:
+            <b><span class="kHK">4</span>× Senin–Jumat</b> dan <b><span class="kSB">2</span>× Sabtu</b>.
+            Rekap dan SPK disusun otomatis dari laporan yang masuk.</p>
+          <div class="hero-actions">
+            <button class="btn btn-orange" data-go="isi">✎ Isi Laporan Piket</button>
+            <button class="btn btn-ghost-light" data-go="rekap" id="heroRekap">Lihat Rekap</button>
+          </div>
+        </div>
+        <div class="hero-art"><div class="line-logo ll-hero" data-linelogo></div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Pegawai Peserta</div><div class="stat-val" id="stPegawai">—</div><div class="stat-note">Tendik terdaftar</div></div>
+        <div class="stat"><div class="stat-label">Laporan Masuk</div><div class="stat-val" id="stLaporan">—</div><div class="stat-note" id="stTarget">dari — target</div></div>
+        <div class="stat"><div class="stat-label">Kuota Terpenuhi</div><div class="stat-val" id="stLengkap">—</div><div class="stat-note">pegawai lengkap 6/6</div></div>
+        <div class="stat"><div class="stat-label">Hari Piket Tersedia</div><div class="stat-val" id="stHari">—</div><div class="stat-note">tanpa tanggal merah</div></div>
+      </div>
+
+      <div id="ajuanNotice"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Kalender Piket <span id="calTitle"></span></h3>
+            <div class="legend">
+              <span><i class="lg lg-hk"></i>Senin–Jumat</span>
+              <span><i class="lg lg-sb"></i>Sabtu</span>
+              <span><i class="lg lg-off"></i>Libur</span>
+            </div>
+          </div>
+          <div class="cal" id="calendar"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Ketentuan Jam Lembur</h3></div>
+          <div class="rules">
+            <div class="rule"><div class="rule-day">Senin – Kamis</div><div class="rule-time" id="jamSK">—</div></div>
+            <div class="rule"><div class="rule-day">Jumat</div><div class="rule-time" id="jamJ">—</div></div>
+            <div class="rule rule-sat"><div class="rule-day">Sabtu</div><div class="rule-time" id="jamS">—</div></div>
+          </div>
+          <div class="card-head mt"><h3>Hari Libur &amp; Cuti Bersama</h3></div>
+          <ul class="holiday-list" id="holidayList"></ul>
+          <div class="note">Tanggal merah dan cuti bersama otomatis tidak bisa dipilih. Daftar libur dapat diubah admin di sheet <b>LIBUR</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ISI LAPORAN ---------- -->
+    <section class="page" id="page-isi">
+      <div class="card">
+        <div class="step-title"><span class="step-no">1</span>Identitas Pegawai</div>
+        <div class="form-grid-3">
+          <label class="field span-2">
+            <span>Nama Pegawai</span>
+            <select id="selPegawai"><option value="">— Pilih nama Anda —</option></select>
+          </label>
+          <label class="field"><span>NIP / NIPPPK</span><input id="inNip" readonly placeholder="Otomatis"></label>
+          <label class="field"><span>Status</span><input id="inStatus" readonly placeholder="Otomatis"></label>
+        </div>
+        <div class="quota" id="quotaBox" hidden>
+          <div class="q-item">
+            <div class="q-ring" id="ringHK"><span>0/4</span></div>
+            <div><b>Piket Senin–Jumat</b><small id="qHKnote">—</small></div>
+          </div>
+          <div class="q-item">
+            <div class="q-ring q-ring-o" id="ringSB"><span>0/2</span></div>
+            <div><b>Piket Sabtu</b><small id="qSBnote">—</small></div>
+          </div>
+          <div class="q-item" id="qPG" hidden>
+            <div class="q-ring q-ring-g" id="ringPG"><span>0/2</span></div>
+            <div><b>Pengganti Sabtu</b><small id="qPGnote">—</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="slotCard" hidden>
+        <div class="step-title"><span class="step-no">2</span>Laporan Pekerjaan per Tanggal Piket</div>
+        <p class="muted">Pilih tanggal piket yang <b>sudah dilaksanakan</b>, lalu isi laporan pekerjaan, output, dan volume.
+          Klik <b>💾 Simpan</b> pada tiap isian (atau <b>Simpan Semua Isian</b>). Laporan yang sudah tersimpan bisa diperbaiki dengan tombol <b>✎ Edit</b>.</p>
+        <h4 class="slot-group">Piket Senin – Jumat</h4>
+        <div class="slots" id="slotsHK"></div>
+        <h4 class="slot-group orange">Piket Sabtu</h4>
+        <div class="slots" id="slotsSB"></div>
+        <div id="pgWrap" hidden>
+          <h4 class="slot-group green">Piket Pengganti Sabtu <small>(Senin – Jumat)</small></h4>
+          <div class="slots" id="slotsPG"></div>
+        </div>
+        <div class="ajuan-box" id="ajuanBox"></div>
+        <div class="form-actions">
+          <button class="btn btn-navy" id="btnCetakSemua">🖨 Cetak Semua Laporan</button>
+          <div class="spacer"></div>
+          <button class="btn btn-light" id="btnReset">Kosongkan Isian</button>
+          <button class="btn btn-orange" id="btnKirim">Simpan Semua Isian ➜</button>
+        </div>
+      </div>
+      <div class="empty-hint" id="pickHint">
+        <div class="line-logo ll-empty" data-linelogo></div>
+        Pilih nama pegawai untuk mulai mengisi laporan piket.
+      </div>
+    </section>
+
+    <!-- ---------- REKAP (admin) ---------- -->
+    <section class="page" id="page-rekap">
+      <div class="toolbar">
+        <input class="search" id="rekapSearch" placeholder="Cari nama / NIP…">
+        <select id="rekapStatus" class="search sm"><option value="">Semua status</option></select>
+        <select id="rekapSort" class="search sm">
+          <option value="no">Urut: daftar pegawai</option>
+          <option value="progres-desc">Progres tertinggi</option>
+          <option value="progres-asc">Progres terendah</option>
+        </select>
+        <div class="spacer"></div>
+        <button class="btn btn-light" id="btnSheetRekap">⇪ Perbarui Sheet REKAP</button>
+        <button class="btn btn-navy" onclick="window.print()">⎙ Cetak</button>
+      </div>
+      <div id="rekapBody"><div class="loading">Memuat progres piket…</div></div>
+    </section>
+
+    <!-- ---------- AJUAN PENGGANTI SABTU (admin) ---------- -->
+    <section class="page" id="page-ajuan">
+      <div class="toolbar">
+        <div class="seg" id="ajuanSeg">
+          <button class="seg-btn active" data-f="MENUNGGU">Menunggu</button>
+          <button class="seg-btn" data-f="DISETUJUI">Disetujui</button>
+          <button class="seg-btn" data-f="DITOLAK">Ditolak</button>
+          <button class="seg-btn" data-f="">Semua</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-light" id="btnAjuanReload">⟳ Muat Ulang</button>
+      </div>
+      <div class="note">Ketentuan: <b>1× piket Sabtu yang tidak dilaksanakan diganti 2× piket harian (Senin–Jumat)</b>.
+        Setelah disetujui, isian piket pengganti otomatis muncul pada akun pegawai dan isian Sabtu yang diganti terkunci.</div>
+      <div id="ajuanBody"><div class="loading">Memuat ajuan…</div></div>
+    </section>
+
+    <!-- ---------- SPK ---------- -->
+    <section class="page" id="page-spk">
+      <div id="spkPanel">
+        <div class="card spk-head">
+          <div>
+            <div class="eyebrow dark">Penandatangan</div>
+            <div class="ttd-name" id="ttdName">—</div>
+            <div class="muted" id="ttdInfo">—</div>
+          </div>
+          <div class="spk-head-actions">
+            <a class="btn btn-light" id="lnkFolder" target="_blank" hidden>📁 Folder SPK</a>
+            <button class="btn btn-orange" id="btnAllSpk">Buat Semua SPK (1 dokumen)</button>
+          </div>
+        </div>
+        <div class="card jdw-card">
+          <div class="card-head">
+            <div><h3>📅 Jadwal Piket Harian &amp; Mingguan</h3>
+              <div class="muted" style="font-size:12px">Disusun otomatis dari laporan yang sudah diisi — tanggal piket tiap pegawai diberi tanda ✓. 1 halaman A4 mendatar, lengkap dengan kop &amp; tanda tangan Kabag TU.</div></div>
+            <div class="links" id="jdwLinks"></div>
+          </div>
+          <div class="jdw-form">
+            <label class="field"><span id="jdwNoLabel">Nomor surat</span><input id="jdwNomor" placeholder="No. agenda, mis. 1450"><small class="muted nprev" id="jdwNoPrev"></small></label>
+            <label class="field"><span>Tanggal surat (titimangsa)</span><input id="jdwTgl" type="date"></label>
+            <div class="jdw-acts">
+              <button class="btn btn-light" id="btnJdwPrev">👁 Pratinjau &amp; Cetak PDF</button>
+              <button class="btn btn-orange" id="btnJdwDrive">Buat PDF di Google Drive</button>
+            </div>
+          </div>
+        </div>
+        <div class="note">Satu SPK dibuat untuk setiap tanggal piket. Kolom <b>Rincian Tugas</b> diisi dari laporan pekerjaan pegawai.
+          Tanggal surat otomatis H-1 hari kerja (bisa diubah). Isi nomor agenda sebelum membuat SPK — nomor surat lengkap disusun otomatis dari FORMAT_NOMOR.</div>
+        <div class="table-wrap">
+          <table class="tbl" id="spkTable">
+            <thead><tr><th>Tanggal Piket</th><th>Jam</th><th>Pegawai</th><th id="thNomor">Nomor Surat</th><th>Tanggal Surat</th><th>Aksi</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">© 2026 Fakultas Ilmu Sosial dan Ilmu Politik · UIN Sunan Gunung Djati Bandung</footer>
+  </main>
+
+  <!-- ============ MODAL & TOAST ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head"><h3 id="modalTitle">—</h3><button class="x" id="modalClose">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <div id="printArea"></div>
+  <div class="busy" id="busy" hidden><div class="spinner"></div><div id="busyText">Memproses…</div></div>
+
+  <script src="js/config.js?v=1"></script>
+  <script src="js/koreksi.js?v=1"></script>
+  <script src="js/api.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
